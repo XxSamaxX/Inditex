@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Image Search AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="grid-container">
+
+    <!-- LEFT BANNER (1/9) -->
+    <div class="side-banner left-banner">
+        <div class="back-button">
+            <img src="images/back simbol-01.svg" alt="Volver" class="back-icon">
+        </div>
+    </div>
+
+    <!-- MIDDLE CONTENT (7/9) -->
+    <div class="main-middle-area">
+        <div class="middle-grid">
+            <!-- Fixed Section: Box Sube la foto -->
+            <div id="uploadBox" class="upload-box-container">
+                <input type="file" id="fileInput" accept="image/*" style="display: none;">
+                <div class="upload-box-inner">
+                    <div class="upload-content">
+                        <img src="images/buscar imagen logo.svg" alt="" class="upload-icon">
+                        <p class="upload-text">Sube tu imagen aquí</p>
+                    </div>
+                    <!-- Loader interno -->
+                    <div id="loader" class="loader hidden">
+                        <div class="bar"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fixed Section: Imagen detectada -->
+            <div id="resultImage" class="result-image-container hidden">
+                <div class="result-image-box">
+                    <img id="uploadedImageDisplay" src="" alt="Uploaded image" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">
+                </div>
+                <div class="scan-footer">
+                    <h2 class="scan-status">ESCANEO FINALIZADO</h2>
+                    <button id="resetButton" class="btn-volver">Volver</button>
+                </div>
+            </div>
+
+            <!-- Scrollable Section: Bloques de imágenes secundarias -->
+            <div id="secondaryProducts" class="secondary-products hidden">
+                <div class="products-scroll-container" id="resultsContainer">
+                    <!-- Dynamic results will go here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- RIGHT BANNER (1/9) -->
+    <div class="side-banner right-banner">
+        <div class="nav-links-top">
+            <div class="search-container">
+               <a href="#">Buscar</a>
+                <div class="search-line"></div>
+            </div>
+            
+            <div class="nav-links-bottom">
+                <a href="#">Cesta</a>
+                <a href="#">Iniciar Sesión</a>
+                <a href="#">Ayuda</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cropped Logo -->
+    <div class="footer-logo">
+        <img src="./images/Zara_Logo-cropped.svg" alt="ZARA" class="bleeding-logo">
+    </div>
+
+    <!-- RELACIONADOS -->
+    <div id="relatedSection" class="related-section hidden">
+        <div class="related-bar"></div>
+        <div class="related-header">
+            <h2 class="related-title">Búsquedas Relacionadas</h2>
+            <div class="related-nav-btns">
+                <button id="loadLessRelated" class="load-more-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                </button>
+                <button id="loadMoreRelated" class="load-more-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div class="related-grid" id="relatedGrid">
+            <div class="item"></div>
+            <div class="item"></div>
+            <div class="item"></div>
+            <div class="item"></div>
+            <div class="item"></div>
+            <div class="item"></div>
+            <div class="item"></div>
+            <div class="item"></div>
+        </div>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

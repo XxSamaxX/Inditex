@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="svg817" xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 880.3 293">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #000;
+      }
+
+      .cls-1, .cls-2 {
+        stroke-width: 0px;
+      }
+
+      .cls-2 {
+        fill: none;
+      }
+
+      .cls-3 {
+        clip-path: url(#clippath);
+      }
+    </style>
+    <clipPath id="clippath">
+      <rect class="cls-2" width="880.3" height="293"/>
+    </clipPath>
+  </defs>
+  <sodipodi:namedview id="namedview819" bordercolor="#666666" borderopacity="1" fit-margin-bottom="0" fit-margin-left="0" fit-margin-right="0" fit-margin-top="0" gridtolerance="10" guidetolerance="10" inkscape:current-layer="svg817" inkscape:cx="539" inkscape:cy="0.63205701" inkscape:pageopacity="0" inkscape:pageshadow="2" inkscape:window-height="745" inkscape:window-maximized="1" inkscape:window-width="1366" inkscape:window-x="-8" inkscape:window-y="-8" inkscape:zoom="0.61131725" objecttolerance="10" pagecolor="#ffffff" showgrid="false"/>
+  <g class="cls-3">
+    <path id="path815" class="cls-1" d="M981.5,408.2L833.4.3v-.3h-3l-30.5,83.8-55.5,152.6h-.1c-19.3-17.1-46.4-27.7-80.6-31.7l-10.4-1.1,10.3-1.3c56.4-10.1,94.3-45.8,94.3-88.7s-55.4-99.9-134.7-99.9h-165v3h47.9v304.1L389.7.3v-.3h-3l-30.5,83.8-117.7,323.3h-.7c-2,.3-4,.5-6,.7-3,.2-5.9.4-8.9.4h-118.9L330,16.7l1.7-2.9H55.3v121.1h2.9c.5-59,34.9-118.2,110.8-118.2h91.6L32.8,411.1h306.8v-116h-2.9c-.4,51.4-29.5,100.2-92.9,111.3l-2,.3,48.3-132.7h135.2l48.7,134.1h-48.1v2.9h188.6v-2.9h-48.3v-202.3h55.7c56.7,0,89.2,25.3,89.2,69.4v35.9c0,4,.3,9.7.6,14.6v.2l-29.9,82.2h-39.1v2.9h80.9v-2.9h-38.7l27.3-74.9c0,.7,0,1.2,0,1.2l.8,6.7.7,4.5c4.5,27.6,15.1,47.9,31.4,60.3l2.3,1.7c12.4,8.6,27.7,12.9,45.7,12.9s39.7-5.9,52.7-19.9l-1.7-1.6c-12.1,11.1-22.2,15.6-34.9,15.6-21.6,0-32.9-26.2-32.9-52.1v-50.3c.1-12.5-1.8-24.9-5.8-36.7l-.5-1.6h0c0,0,98.9,0,98.9,0l48.7,134.1h-48.1v2.9h163.2v-2.9h-51.3ZM291.1,271.1l66.6-183,66.5,183h-133.1ZM566.3,202.9V16.7h42.5c56.8,0,86.8,33.8,86.8,97.6s-17.2,88.6-73.6,88.6h-55.7ZM768.9,271.1l-.3-.7c-4.4-10.7-10.8-20.5-18.9-28.8l-2.8-2.8-.3-.3,54.7-150.4,66.5,183h-98.9Z" inkscape:connector-curvature="0"/>
+  </g>
+</svg>

@@ -1,0 +1,23 @@
+# Ignore large image datasets (Inditex)
+dataset/products/
+dataset/bundles/
+
+# Keep models and checkpoints (Requested by user)
+!*.pth
+
+# Keep CSVs if needed, or ignore them if they are part of the dataset
+# *.csv
+
+# Keep embedding caches (Optional, usually kept with the model)
+!*.npz
+
+# Ignore Python environment and logs
+venv/
+__pycache__/
+*.log
+.env
+.ipynb_checkpoints/
+
+# System files
+.DS_Store
+node_modules/

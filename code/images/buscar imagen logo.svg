@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="svg817" xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:svg="http://www.w3.org/2000/svg" viewBox="0 0 421.8 420.6">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #232323;
+      }
+
+      .cls-1, .cls-2, .cls-3 {
+        stroke-width: 0px;
+      }
+
+      .cls-2 {
+        fill: #333;
+      }
+
+      .cls-3 {
+        fill: #fff;
+      }
+    </style>
+  </defs>
+  <sodipodi:namedview id="namedview819" bordercolor="#666666" borderopacity="1" fit-margin-bottom="0" fit-margin-left="0" fit-margin-right="0" fit-margin-top="0" gridtolerance="10" guidetolerance="10" inkscape:current-layer="svg817" inkscape:cx="539" inkscape:cy="0.63205701" inkscape:pageopacity="0" inkscape:pageshadow="2" inkscape:window-height="745" inkscape:window-maximized="1" inkscape:window-width="1366" inkscape:window-x="-8" inkscape:window-y="-8" inkscape:zoom="0.61131725" objecttolerance="10" pagecolor="#ffffff" showgrid="false"/>
+  <g>
+    <path class="cls-1" d="M253.5,0C160.7,0,85.4,75.7,85.8,168.4v4.2c1,34.2,12.2,65.9,30.7,92L3.3,377.8c-3.7,3.7-3.7,9.7,0,13.3l26.7,26.7c3.7,3.7,9.7,3.7,13.3,0l113.3-113.3c27.2,19.3,60.3,30.6,96.2,30.8,55,.2,104-26.2,134.8-67.2,21.1-28,33.6-62.8,33.6-100.5C421.1,75.1,346.1,0,253.5,0ZM373.9,226.1s0,0,0,.1c-22.1,44.4-68.1,75.6-120.2,75.6-74.2,0-134.3-60.1-134.2-134.2,0-6.7.5-13.2,1.5-19.6,9.8-63.9,66.3-114.4,132.5-114.4s134.3,60.1,134.2,134.2c0,20.8-5,40.6-13.7,58.3Z"/>
+    <path class="cls-3" d="M253.4,33.6c-66.2,0-122.7,50.5-132.5,114.4l66.2-46.6c4.8-3.4,11.6-1.6,14,3.8l56.5,123.3c2.6,5.8,10.1,7.3,14.9,3.1l69.1-61.5c5.1-4.5,13.1-2.3,15.2,4.1l17.1,51.9c8.8-17.7,13.7-37.5,13.7-58.3,0-74.1-60-134.2-134.2-134.2ZM303.5,149.4c-19.2,0-34.7-15.5-34.7-34.7s15.5-34.7,34.7-34.7,34.7,15.5,34.7,34.7-15.5,34.7-34.7,34.7Z"/>
+    <g>
+      <path class="cls-2" d="M338.2,114.7c0,19.2-15.5,34.7-34.7,34.7s-34.7-15.5-34.7-34.7,15.5-34.7,34.7-34.7,34.7,15.5,34.7,34.7Z"/>
+      <path class="cls-2" d="M373.9,226.2h0c-22.1,44.4-68.1,75.6-120.2,75.6-74.2,0-134.3-60.1-134.2-134.2,0-6.7.5-13.2,1.5-19.6l66.2-46.6c4.8-3.4,11.6-1.6,14,3.8l56.5,123.3c2.6,5.8,10.1,7.3,14.9,3.1l69.1-61.5c5.1-4.5,13.1-2.3,15.2,4.1l17.1,51.9h0Z"/>
+    </g>
+  </g>
+</svg>
