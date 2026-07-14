@@ -1,69 +1,93 @@
-# Zara Image Retrieval Pipeline (Score: 59.55%)
+# Zara Visual Search — Image Retrieval Pipeline
 
-Este proyecto implementa un sistema de **Visual Search** de alto rendimiento para e-commerce, optimizado para el dataset de Inditex/Zara. El sistema permite emparejar imágenes de modelos (bundles) con productos aislados del catálogo mediante embeddings vectoriales de alta precisión.
+**HackUDC — Inditex Computer Vision Challenge · Final score: 59.55%**
 
-## 1. Arquitectura de IA
-El núcleo del sistema es un modelo **SigLIP (google/siglip-so400m-patch14-384)**, especializado en la alineación de imágenes y texto/conceptos.
+High-performance visual search system for e-commerce, built for the Inditex/Zara challenge at HackUDC. Given a photo of a model wearing several garments (*bundle*), the system retrieves the matching standalone products from a catalog of ~27,000 items using high-precision vector embeddings.
 
-### Interpolación de Pesos (Model Soups)
-Para alcanzar el score de **59.55%**, no se utiliza un único entrenamiento. Se ha implementado una técnica de **Model Soups** (Sopa de Modelos):
-- **Sopa Master (60%)**: Promedio matemático de los pesos de las épocas 10, 12, 14, 16, 18 y 20.
-- **Sopa Triangle (20%)**: Promedio de las épocas 8, 13 y 18.
-- **Sopa Late (20%)**: Promedio de las épocas finales 16-20.
+> **Note:** the datasets and image assets used in this project were provided by Inditex exclusively for the hackathon challenge and are not distributed here for general use.
 
-Esta interpolación promedia los pesos en el espacio de parámetros, suavizando la superficie de pérdida y mejorando la generalización del modelo frente a nuevas prendas.
+## How it works
 
-## 2. Optimizaciones Críticas
+```
+Bundle image ──► Preprocessing ──► SigLIP encoder ──► Embedding
+                                                          │
+Catalog (27k) ──► Precomputed embeddings ──► Cosine similarity ranking
+                                                          │
+                                        Business-rule post-processing ──► Top-K results
+```
 
-### Zara Hack (Reglas de Negocio)
-El sistema integra una capa de post-procesamiento basada en metadatos de Inditex:
-1. **Match Exacto**: Si el código de producto extraído de la URL coincide, se posiciona en el **Top 1**.
-2. **Match Familia**: Si los primeros 7 dígitos (Familia/Modelo) coinciden, el producto recibe un boost de relevancia sobre el ranking de la IA.
+## 1. Model architecture
 
-### Dataset PRO (Preprocesamiento)
-Las imágenes se normalizan mediante **Letterboxing** (pad de 512x512 con color `RGB(245, 245, 245)`) para mantener el aspect ratio original y evitar deformaciones que confundan al transformador visual.
+The core of the system is **SigLIP** (`google/siglip-so400m-patch14-384`), a vision-language model specialized in aligning images with text and concepts.
 
-## 3. Guía de Despliegue Local
+### Model soups (weight-space interpolation)
 
-### Requisitos Previos
+Instead of a single fine-tuned checkpoint, the final model is a weighted average of several *soups* — mathematical averages of checkpoint weights across training epochs:
+
+| Soup | Epochs averaged | Weight in final model |
+|------|-----------------|-----------------------|
+| Master | 10, 12, 14, 16, 18, 20 | 60% |
+| Triangle | 8, 13, 18 | 20% |
+| Late | 16–20 | 20% |
+
+Averaging weights in parameter space smooths the loss surface and improves generalization to unseen garments — this technique alone was key to reaching the final score.
+
+## 2. Key optimizations
+
+**Metadata-aware re-ranking.** A post-processing layer applies Inditex product-code business rules on top of the AI ranking:
+
+1. **Exact match** — if the product code extracted from the URL matches, the item is forced to Top-1.
+2. **Family match** — if the first 7 digits (family/model) match, the item receives a relevance boost.
+
+**Letterboxing preprocessing.** All images are padded to 512×512 with `RGB(245, 245, 245)`, preserving the original aspect ratio and avoiding the distortions that confuse vision transformers.
+
+## 3. Running it locally
+
+### Requirements
+
 - Python 3.10+
-- GPU NVIDIA (Recomendado para inferencia en <100ms)
-- Acceso a los datasets oficiales de Inditex.
+- NVIDIA GPU (recommended — inference under 100 ms)
+- Challenge datasets (provided by Inditex to participants)
 
-### Instalación
-1. Clonar el repositorio y crear el entorno:
+### Setup
+
 ```bash
 python3 -m venv venv
 source venv/bin/activate
-```
 
-2. Instalar dependencias (Versión CUDA):
-```bash
+# CUDA build of PyTorch
 pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
 pip install transformers fastapi uvicorn pillow numpy pandas
 ```
 
-### Ejecución
-1. **Levantar Backend (IA & API):**
-```bash
-python -u backend.py
-```
-*El sistema cargará el modelo en la GPU y pre-calculará los diccionarios de búsqueda en memoria.*
+### Run
 
-2. **Levantar Frontend (Interfaz):**
 ```bash
+# Backend (model + API) — loads the model on GPU and precomputes search dictionaries
+python -u backend.py
+
+# Frontend (in a second terminal)
 cd code
 python3 -m http.server 8080
 ```
-*Acceder a `http://localhost:8080` en el navegador.*
 
-## 4. Estructura de Datos (Inditex)
-**Nota:** Los archivos de datos y pesos son propiedad de Inditex y no se incluyen en este repositorio. Deben descargarse desde los servidores oficiales y colocarse en:
-- `/dataset/products/`: Imágenes del catálogo.
-- `/dataset/bundles/`: Imágenes de modelos.
-- `siglip_SOUP_master.pth`: Pesos del modelo interpolado.
-- `cache_SOUP_master.npz`: Embeddings pre-calculados del catálogo (27k items).
-- `*.csv`: Datasets de mapeo y descripciones.
+Then open `http://localhost:8080` in your browser.
+
+## 4. Expected data layout
+
+```
+dataset/
+├── products/                  # catalog images
+└── bundles/                   # model (bundle) images
+siglip_SOUP_master.pth         # interpolated model weights
+cache_SOUP_master.npz          # precomputed catalog embeddings (27k items)
+*.csv                          # mapping and description datasets
+```
+
+## Tech stack
+
+`Python` · `PyTorch` · `SigLIP (Transformers)` · `FastAPI` · `NumPy / Pandas` · `Vanilla JS frontend`
 
 ---
-*Desarrollado para el reto de Visión Artificial de Inditex.*
+
+*Built by [Samuel Otero Agraso](https://github.com/XxSamaxX) for the Inditex Computer Vision Challenge at HackUDC.*
